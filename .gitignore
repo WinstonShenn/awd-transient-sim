@@ -1,0 +1,9 @@
+# Tire data and fits under the Tire Test Consortium agreement must never be published
+data/tires/private/*
+!data/tires/private/README.md
+*.dat
+
+build/
+__pycache__/
+*.pyc
+results/

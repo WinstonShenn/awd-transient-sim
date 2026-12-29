@@ -1,0 +1,9 @@
+name: REV12_136s1p
+note: Melasta SLPBA580140 lithium polymer cell. 270 A is the maker's 3 s peak; 200 A is the continuous rating.
+curve: cell_curve.csv
+series: 136
+parallel: 1
+capacity: 13.838 Ah
+max_current: 270 A
+min_voltage: 3 V
+wiring_resistance: 0 mohm

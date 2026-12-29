@@ -1,0 +1,53 @@
+# MADE UP numbers for a racing slick of about this size, so that the simulation runs out of the box.
+# They were not fitted to any test. Do not size parts or choose a setup with them. Make your own file with
+# tools/update_tire.py, or type coefficients you are allowed to use into a copy of this one.
+name: Example racing tire (made up)
+nominal_load: 667   # N, the load the coefficients are written around
+
+side_force:          # Magic Formula, pure cornering
+  PCY1: 1.5          # shape
+  PDY1: 2.4          # peak friction at the nominal load
+  PDY2: -0.25        # change of peak friction with load
+  PDY3: 5            # loss of peak friction with lean squared
+  PEY1: 0.3          # curvature
+  PEY2: -0.5         # change of curvature with load
+  PEY4: 0            # change of curvature with lean
+  PKY1: 45           # stiffness at zero slip
+  PKY2: 2            # load where the stiffness tops out, over the nominal load
+  PKY3: 10           # loss of stiffness with lean squared
+  PHY3: 0.02         # slip shift per radian of lean
+  PVY3: 0.4          # camber thrust per radian of lean, over load
+  PVY4: 0            # change of camber thrust with load
+
+aligning_moment:     # trail times side force, plus a part from lean
+  QBZ1: 10           # how fast the trail falls with slip
+  QBZ2: 0            # change of that with load
+  QCZ1: 1.2          # shape of the trail curve
+  QDZ1: 0.12         # trail at zero slip over tire radius
+  QDZ2: 0            # change of trail with load
+  QDZ3: 0            # change of trail with lean squared
+  QEZ1: -1           # curvature of the trail curve
+  QHZ3: 0            # slip shift per radian of lean
+  QDR2: 1            # moment from lean
+  QDR3: 0            # change of that with load
+  QBR:  5            # how fast the lean moment falls with slip
+
+drive_brake:         # nondimensional, sized from the side force
+  load: [200.0, 600.0, 1000.0, 1400.0]   # N
+  peak_ratio: [0.9, 0.9, 0.9, 0.9]   # peak drive force over peak side force at those loads
+  KX0:  45           # slip stiffness over load at the nominal load
+  KX1:  0            # change of that with load
+  C:    1.6          # shape
+  E:    0.2          # curvature
+  DE:   0            # curvature difference, drive against brake
+  DCX:  0.1          # drive force lost while cornering
+  DCY:  0.1          # side force lost while driving
+
+friction:            # straight line through the peak side friction, for the driver and the speed plan
+  at_zero_load: 2.65294
+  per_newton: -0.000374242
+
+relaxation:          # distance rolled while the tire builds its force
+  load: [0.0, 500.0, 1000.0]   # N
+  side_length: [0.25, 0.4, 0.5]   # m
+  drive_length: 0.1   # m

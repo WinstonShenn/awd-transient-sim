@@ -1,0 +1,44 @@
+# REV12 suspension hardpoints, right hand wheel, from the team's Lotus hardpoint sheet.
+# [x forward, y left, z up]. The right wheel has negative y. x = 0 is near the rear axle.
+# After changing anything here run:  python tools/update_kinematics.py
+units: in
+
+front:
+  upper_front:     [64.403, -9.668, 9.3]                     # upper arm, front chassis pivot
+  upper_rear:      [54.845, -11.147, 9]                      # upper arm, rear chassis pivot
+  lower_front:     [63.902, -8.807, 2.097]                   # lower arm, front chassis pivot
+  lower_rear:      [56.765, -9.311, 2.487]                   # lower arm, rear chassis pivot
+  upper_ball:      [59.799, -19.468, 9.83]                   # upper ball joint
+  lower_ball:      [60.189, -21.076, 2.371]                  # lower ball joint
+  tie_inner:       [58.785, -8.7, 3.158]                     # tie rod on the rack (or chassis)
+  tie_outer:       [62.398, -21.079, 3.167]                  # tie rod on the upright
+  pushrod_arm:     [59.521, -18.164, 10.433]                 # pushrod on the upper arm
+  pushrod_rocker:  [57.91349854, -11.39722935, 20.3029428]   # pushrod on the rocker
+  rocker_axis_a:   [57.58, -9.62, 19.273]                    # one point on the rocker axis
+  rocker_axis_b:   [57.09, -9.719, 19.261]                   # another point on the rocker axis
+  damper_rocker:   [57.345, -8.771, 21.883]                  # damper on the rocker
+  damper_chassis:  [56.04, -2.025, 19.571]                   # damper on the chassis
+  droplink_rocker: [57.741, -10.436, 19.41]                  # droplink on the rocker
+  droplink_bar:    [57.766, -10.425, 18.308]                 # droplink on the bar arm
+  bar_axis:        [61.578, 0, 18.394]                       # a point on the bar axis, which runs along y
+  wheel_center:    [60, -23.175, 6.25]                       # wheel center
+
+rear:
+  upper_front:     [4.529, -11.792, 9.323]                   # upper arm, front chassis pivot
+  upper_rear:      [-3.808, -8.922, 9]                       # upper arm, rear chassis pivot
+  lower_front:     [4.818, -11.457, 3.346]                   # lower arm, front chassis pivot
+  lower_rear:      [-2.58, -8.645, 2.555]                    # lower arm, rear chassis pivot
+  upper_ball:      [-0.628, -19.44, 9.8]                     # upper ball joint
+  lower_ball:      [1.059, -21.515, 2.91]                    # lower ball joint
+  tie_inner:       [-3.94950795, -7.97833, 2.4090047]        # tie rod on the rack (or chassis)
+  tie_outer:       [-1.283, -21.515, 2.656672]               # tie rod on the upright
+  pushrod_arm:     [-0.898, -17.991, 10.455]                 # pushrod on the upper arm
+  pushrod_rocker:  [-2.47256783, -9.51325958, 13.72054477]   # pushrod on the rocker
+  rocker_axis_a:   [-2.639, -8.488, 12.469]                  # one point on the rocker axis
+  rocker_axis_b:   [-3.131, -8.577, 12.461]                  # another point on the rocker axis
+  damper_rocker:   [-2.95, -7.035, 15.859]                   # damper on the rocker
+  damper_chassis:  [-4.027, -0.78, 12.459]                   # damper on the chassis
+  droplink_rocker: [-2.4369, -9.627, 12.68]                  # droplink on the rocker
+  droplink_bar:    [-2.4, -9.7, 11.042]                      # droplink on the bar arm
+  bar_axis:        [-6.0115, 0, 10.96]                       # a point on the bar axis, which runs along y
+  wheel_center:    [-0.25, -22.875, 6.25]                    # wheel center

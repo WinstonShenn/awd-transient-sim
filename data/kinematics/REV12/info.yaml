@@ -1,0 +1,5 @@
+# Written by tools/update_kinematics.py. SI units: m, rad.
+hardpoints: data/hardpoints/REV12.yaml
+fingerprint: a48c5fe963938505
+wheel_radius: 0.2032
+adjusted: {}

@@ -1,0 +1,12 @@
+# Aero map: how downforce, drag and balance change with the car's attitude. Factors against the values in AWD_Car.yaml.
+# Source: REV11 CFD sweeps, taken from the team's quasi steady state lap sim. No REV12 map exists yet.
+# Held flat past the ends of each sweep.
+pitch:
+  nose_up_deg: [-1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5]
+  downforce:   [0.9830, 1.0210, 1.0006, 1.0000, 0.9424, 0.8277, 0.7730]
+  drag:        [1.0225, 1.0458, 0.9926, 1.0000, 1.0262, 0.9762, 1.0149]
+  front_share: [0.5338, 0.5369, 0.5720, 0.5432, 0.5593, 0.5242, 0.5245]   # only the change from 0 deg is used
+roll:
+  deg:         [0.0, 1.0, 2.0, 3.0]
+  downforce:   [1.0000, 0.9871, 0.9904, 0.9790]
+  drag:        [1.0000, 0.9988, 0.9926, 0.9989]

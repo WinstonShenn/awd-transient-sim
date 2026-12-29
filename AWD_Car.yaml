@@ -1,0 +1,152 @@
+# ======================================================================================================
+#  AWD_Car.yaml: everything about the car that you would normally tune.
+#
+#  Change a number, save, and run:   python run.py lap
+#  Try a change without saving it:   python run.py lap --set suspension.front.spring_rate="200 lb/in"
+#
+#  Every quantity carries its unit. You can use another unit of the same kind: "175 lb/in" or "30.6 N/mm".
+#  A misspelled name, a missing unit or a missing line stops the run with a message.
+#  [CAD] from the CAD, [test] measured, [sheet] from a data sheet or team sheet, [guess] an estimate worth replacing.
+# ======================================================================================================
+name: REV12
+
+# Bigger data sets live in their own files. Each has a tool that makes or updates it, see README.md.
+files:
+  kinematics: data/kinematics/REV12                      # tools/update_kinematics.py (made from data/hardpoints/REV12.yaml)
+  tire: data/tires/example_tire.yaml                     # tools/update_tire.py. The example is MADE UP, use your own
+  motor: data/motors/DTI_F-MOT-A/motor.yaml              # tools/update_motor.py (torque curve and efficiency map)
+  cell: data/packs/REV12_136s1p/pack.yaml                # tools/update_pack.py
+  aero_map: data/aero/REV11_CFD.yaml                     # edit by hand
+  track: data/tracks/Michigan_2023_autocross.csv         # tools/update_track.py
+
+mass:
+  total: 269.92 kg                 # car with driver [CAD, driver estimated]
+  front_share: 0.4766              # static weight on the front axle [CAD]
+  cg_height: 279 mm                # above the ground, whole car [CAD]
+  unsprung_per_wheel:              # wheel, tire, upright, motor, gearbox, half of the links [CAD]
+    front: 13.75 kg
+    rear: 13.75 kg
+  roll_inertia: 16.4 kg*m^2        # of the sprung body [CAD]
+  pitch_inertia: 80.9 kg*m^2       # of the sprung body [CAD]
+  yaw_inertia: 126.7 kg*m^2        # of the whole car [CAD]
+# Wheelbase and track width come from the wheel centers in the hardpoint file.
+
+aero:
+  downforce_area: 3.50 m^2         # Cl times area, + pushes down
+  drag_area: 1.70 m^2              # Cd times area
+  front_share: 0.51                # share of downforce on the front axle
+  use_map: yes                     # change the three numbers above with pitch and roll
+
+suspension:
+  front:
+    spring_rate: 175 lb/in
+    camber: -1.0 deg               # static, - leans in at the top. Small changes only, see README.md
+    toe: 0.0 deg                   # static, + is toe in, per wheel
+    anti_roll_bar: 14.791 Nm/deg   # bar torque per degree of twist between its two arms [sheet]
+    damper_extended_length: 200 mm # eye to eye, fully extended. The spring starts to push here
+    damper:                        # slope below the knee speed, then a second slope [guess]
+      bump_low_speed: 1100 N*s/m
+      bump_high_speed: 1650 N*s/m
+      rebound_low_speed: 1600 N*s/m
+      rebound_high_speed: 2400 N*s/m
+      knee_speed: 0.05 m/s         # damper shaft speed
+      friction: 15 N
+    bump_rubber:
+      touch_length: 153 mm         # damper length where the rubber first touches [CAD]
+      stiffness: 50 N/mm           # [guess]
+      damping: 150 N*s/m           # [guess]
+      travel: 10 mm                # squash until it is solid [guess]
+    hard_stop:                     # metal on metal, at both ends of the damper [guess]
+      stiffness: 500 N/mm
+      damping: 1500 N*s/m
+  rear:
+    spring_rate: 175 lb/in
+    camber: -1.0 deg
+    toe: 0.0 deg
+    anti_roll_bar: 9.4088 Nm/deg
+    damper_extended_length: 200 mm
+    damper:
+      bump_low_speed: 1100 N*s/m
+      bump_high_speed: 1650 N*s/m
+      rebound_low_speed: 1600 N*s/m
+      rebound_high_speed: 2400 N*s/m
+      knee_speed: 0.05 m/s
+      friction: 15 N
+    bump_rubber:
+      touch_length: 153 mm
+      stiffness: 50 N/mm
+      damping: 150 N*s/m
+      travel: 10 mm
+    hard_stop:
+      stiffness: 500 N/mm
+      damping: 1500 N*s/m
+
+tire:                              # grip and stiffness against slip are in files.tire
+  track_grip: 0.65                 # asphalt over test belt, scales the peak force [test, one autocross log]
+  radius: 203.2 mm
+  vertical_stiffness: 652 lb/in    # [sheet]
+  vertical_damping: 120 N*s/m      # [guess]
+  squash_to_rim: 55 mm             # squash at which the rim reaches the ground [guess]
+  rim_stiffness: 1500 N/mm         # [guess]
+  rolling_resistance: 0.02         # [guess]
+  relaxation_scale: 1.0            # multiplies the lag distance in the tire file
+  windup_damping: 1 ms             # damping of the tire winding up under drive torque [guess]
+  wheel_spin_inertia: 0.14786 kg*m^2   # wheel, tire, hub, disc, without the motor [CAD]
+
+steering:
+  rack_per_wheel_angle: 56.67 mm/rad   # rack travel per front wheel angle. update_kinematics.py prints this for your geometry
+  rack_travel: 25.4 mm             # each way
+  rack_speed: 0.30 m/s             # fastest the driver moves the rack
+
+brakes:
+  front_share: 0.69                # share of brake torque at the front. Friction brakes only, no regeneration
+
+powertrain:                        # one motor and one gearbox per wheel
+  gear_ratio: 10.96
+  gear_efficiency: 0.98
+  inverter_efficiency: 0.97
+  efficiency: map                  # map: motor efficiency from files.motor.  constant: use the next line for everything
+  constant_efficiency: 0.90        # battery to wheel, only with "constant"
+  power_limit: 79 kW               # battery power the car may draw. The rules allow 80
+  torque_lag: 6 ms                 # motor torque follows the demand with this lag
+  grip_share: 0.70                 # share of the grip left over by cornering that drive and brakes may ask for
+  slip_limit_start: 0.10           # slip ratio where traction control starts to cut torque
+  slip_limit_band: 0.06            # and how much further until torque is zero
+  torque_vectoring_gain: 0 Nm*s/rad    # yaw moment per rad/s of yaw rate error. 0 is off
+  torque_vectoring_max: 2500 Nm
+
+links:                             # suspension tubes, for the safety factors. No effect on how the car drives
+  upper_arm: {outer: 0.5 in, wall: 0.049 in}
+  lower_arm: {outer: 0.5 in, wall: 0.049 in}
+  tie_rod: {outer: 0.5 in, wall: 0.035 in}
+  pushrod: {outer: 0.5 in, wall: 0.058 in}
+  yield_strength: 482.76 MPa       # 4130 steel, not reduced for welding
+  modulus: 205 GPa
+  fitting_length: 20.3 mm          # stiff rod end or ball joint housing at each tube end
+
+battery:
+  model: on                        # on: voltage sags with current and the charge runs down.  off: power_limit is always there
+  start_charge: 1.0                # 1 is full
+
+driver:                            # changes how the car is driven, not the car
+  grip_used: 0.70                  # share of the grip the speed plan asks for. How high it can go depends on the tire, see README.md
+  drive_brake_share: 0.90          # drive and brake grip over side grip, in the speed plan. Use the peak_ratio of your tire file
+  look_ahead: 1.6 m                # steering looks this far ahead, plus speed times look_ahead_time
+  look_ahead_time: 0.20 s
+  path_gain: 0.8                   # how hard the driver corrects the path error
+  curve_preview: 0.95 m            # curvature is read this far ahead, plus speed times curve_preview_time
+  curve_preview_time: 0.09 s
+  yaw_rate_gain: 14                # 1/s, steering correction on yaw rate error
+  speed_gain: 5.0                  # 1/s, pedal correction on speed error
+  slide_start: 0.06 rad            # extra slide angle at which the driver starts to lift
+  slide_band: 0.10 rad             # and how much further until the pedal is fully up
+
+road:
+  roughness: 1.0                   # multiplies the bump heights. 0 is a perfectly flat road, 2 is a poor one
+  spectrum_level: 16.0e-6          # ISO 8608 level at 0.1 cycles/m, in m^3. 16e-6 is a good road (class A)
+  seed: 3                          # another number gives another road of the same roughness
+
+simulation:
+  time_step: 0.05 ms
+  gravity: 9.81 m/s^2
+  air_density: 1.225 kg/m^3

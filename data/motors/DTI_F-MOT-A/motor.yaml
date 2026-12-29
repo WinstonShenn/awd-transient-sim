@@ -1,0 +1,6 @@
+name: DTI_F-MOT-A
+note: 'DTI F-MOT-A specification V1.2 and DTI loss table. The rotor inertia is a placeholder from another motor
+  of this size: the specification does not give one.'
+rotor_inertia: 2.78e-4 kg*m^2
+torque_curve: torque_curve.csv
+efficiency_map: efficiency_map.csv
